@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{draftwatermark}
+\usepackage{fancyhdr}
+
+
+\SetWatermarkText{techwithso4}
+\SetWatermarkScale{2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textit{techwithso4}}
+\fancyfoot[C]{\textit{techwithso4}}
+
+\begin{document}
+	
+	\section{VPC Endpoints vs. NAT Gateways for S3 Access}
+	
+	VPC endpoints offer several advantages over NAT gateways when accessing S3 buckets in AWS.
+	Here's a table summarizing the key points:
+	
+	
+	%VPC endpoints streamline your architecture by removing the need for managing and maintaining NAT instances.
+	
+	\begin{table}[h]
+		\centering
+		\caption{Comparison of VPC Endpoints and NAT Gateways}
+		\begin{tabular}{|l|c|c|}
+			\hline
+			\textbf{Feature}                 & \textbf{VPC Endpoint}          & \textbf{NAT Gateway}             \\ \hline
+			Security                & Traffic stays internal  & Uses public internet      \\ \hline
+			Cost                    & No additional charges  & Data processing fees     \\ \hline
+			Access Control          & Granular policies     & Limited control          \\ \hline
+			Management              & Simple setup           & Requires managing instances| \\ \hline
+		\end{tabular}
+		\label{tab:vpc_vs_nat}
+	\end{table}
+	
+	
+	
+	\begin{figure}[h]
+		\centering
+		\includegraphics[width=\textwidth]{mgr-right-way.jpg}
+		\caption{Your caption here}
+		\label{fig:your_label}
+	\end{figure}
+	
+	\section{Conclusion}
+	
+	In conclusion, VPC endpoints are the preferred method for accessing S3 buckets from within a VPC due to their security benefits, cost-effectiveness, improved control, and simpler management.
+	
+\end{document}

@@ -1,0 +1,16 @@
+# Helm
+charts/
+*.tgz
+
+# Dependency lock files (auto-generated)
+requirements.lock
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db

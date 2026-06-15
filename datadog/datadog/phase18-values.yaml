@@ -1,0 +1,38 @@
+datadog:
+  targetSystem: "linux"
+  clusterName: minikube
+  apm:
+    portEnabled: true
+    enabled: true
+    instrumentation:
+      enabled: true
+  logs:
+    enabled: true
+    containerCollectAll: true
+  processAgent:
+    processCollection: true
+  kubelet:
+    tlsVerify: false
+  site: us5.datadoghq.com
+  clusterAgent:
+    replicas: 2
+    admissionController:
+      enabled: true
+      mutateUnlabelled: false
+      configMode: "service"
+      
+    createPodDisruptionBudget: true
+  kubeStateMetricsEnabled: true
+  kubeStateMetricsCore:
+    enabled: true 
+  apiKeyExistingSecret: datadog-secret
+
+  prometheusScrape:
+    enabled: true
+    serviceEndpoints: true
+  networkMonitoring:
+    enabled: true
+    serviceEndpoints: true
+  serviceMonitoring:
+    enabled: true
+
