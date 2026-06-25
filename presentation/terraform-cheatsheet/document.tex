@@ -1,0 +1,104 @@
+\documentclass{article}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows}
+
+\tikzstyle{command} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=red!30]
+\tikzstyle{workspace} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!30]
+\tikzstyle{init} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=green!30]
+\tikzstyle{apply} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=yellow!30]
+\tikzstyle{line} = [draw, -latex']
+
+\begin{document}
+	
+	\begin{tikzpicture}[node distance=1.5cm]
+		
+		% General
+		\node (general) [command] {General};
+		\node (version) [command, below of=general, xshift=-3cm] {terraform version};
+		\node (fmt) [command, below of=general, xshift=3cm] {terraform fmt};
+		
+		\path [line] (general) -- (version);
+		\path [line] (general) -- (fmt);
+		
+		% Workspace Management
+		\node (workspace) [workspace, below of=fmt, yshift=-1cm] {Workspace Management};
+		\node (wsnew) [workspace, below of=workspace, xshift=-3cm] {terraform workspace new <name>};
+		\node (wsselect) [workspace, below of=workspace] {terraform workspace select <name>};
+		\node (wslist) [workspace, below of=workspace, xshift=3cm] {terraform workspace list};
+		\node (wsshow) [workspace, below of=wslist] {terraform workspace show};
+		
+		\path [line] (workspace) -- (wsnew);
+		\path [line] (workspace) -- (wsselect);
+		\path [line] (workspace) -- (wslist);
+		\path [line] (wslist) -- (wsshow);
+		
+		% Initialization
+		\node (initialization) [init, below of=wsshow, yshift=-1cm] {Initialization};
+		\node (init) [init, below of=initialization, xshift=-2cm] {terraform init};
+		\node (reconfigure) [init, below of=initialization, xshift=2cm] {terraform init -reconfigure};
+		
+		\path [line] (initialization) -- (init);
+		\path [line] (initialization) -- (reconfigure);
+		
+		% Planning and Apply
+		\node (planapply) [apply, below of=reconfigure, yshift=-1cm] {Planning and Apply};
+		\node (plan) [apply, below of=planapply, xshift=-4cm] {terraform plan};
+		\node (apply) [apply, below of=planapply] {terraform apply};
+		\node (autoapprove) [apply, below of=planapply, xshift=4cm] {terraform apply -auto-approve};
+		\node (planout) [apply, below of=apply] {terraform plan -out=plan.out};
+		\node (applyout) [apply, below of=planout] {terraform apply plan.out};
+		\node (target) [apply, below of=applyout] {terraform apply -target=<resource>};
+		
+		\path [line] (planapply) -- (plan);
+		\path [line] (planapply) -- (apply);
+		\path [line] (planapply) -- (autoapprove);
+		\path [line] (apply) -- (planout);
+		\path [line] (planout) -- (applyout);
+		\path [line] (applyout) -- (target);
+		
+		% Destroy
+		\node (destroy) [apply, below of=target, yshift=-1cm] {Destroy};
+		\node (dest) [apply, below of=destroy, xshift=-4cm] {terraform destroy};
+		\node (destautoapprove) [apply, below of=destroy] {terraform destroy -auto-approve};
+		\node (desttarget) [apply, below of=destroy, xshift=4cm] {terraform destroy -target=<resource>};
+		
+		\path [line] (destroy) -- (dest);
+		\path [line] (destroy) -- (destautoapprove);
+		\path [line] (destroy) -- (desttarget);
+		
+		% State Management
+		\node (state) [init, below of=destautoapprove, yshift=-1cm] {State Management};
+		\node (stateshow) [init, below of=state, xshift=-3cm] {terraform state show <resource>};
+		\node (statelist) [init, below of=state, xshift=0cm] {terraform state list};
+		\node (statepull) [init, below of=state, xshift=3cm] {terraform state pull > terraform.tfstate};
+		\node (statemv) [init, below of=statelist, xshift=-3cm] {terraform state mv <resource> <new\_location>};
+		\node (staterm) [init, below of=statelist, xshift=3cm] {terraform state rm <resource>};
+		\node (taint) [init, below of=statepull] {terraform taint <resource>};
+		
+		\path [line] (state) -- (stateshow);
+		\path [line] (state) -- (statelist);
+		\path [line] (state) -- (statepull);
+		\path [line] (statelist) -- (statemv);
+		\path [line] (statelist) -- (staterm);
+		\path [line] (statepull) -- (taint);
+		
+		% Outputs
+		\node (outputs) [apply, below of=taint, yshift=-1cm] {Outputs};
+		\node (output) [apply, below of=outputs] {terraform output};
+		
+		\path [line] (outputs) -- (output);
+		
+		% Remote Backends
+		\node (remotebackends) [workspace, below of=output, yshift=-1cm] {Remote Backends};
+		\node (login) [workspace, below of=remotebackends, xshift=-2cm] {terraform login};
+		\node (logout) [workspace, below of=remotebackends, xshift=2cm] {terraform logout};
+		
+		\path [line] (remotebackends) -- (login);
+		\path [line] (remotebackends) -- (logout);
+		
+		% Advanced
+		\node (advanced) [command, below of=logout, yshift=-1cm] {Advanced};
+		\node (get) [command, below of=advanced, xshift=-3cm] {terraform get};
+		\node (validate) [command, below of=advanced, xshift=0cm] {terraform validate};
+		\node (graph) [command, below of=advanced, xshift=3cm] {terraform graph};
+		
